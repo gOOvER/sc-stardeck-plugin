@@ -9,11 +9,12 @@ use serde::Deserialize;
 pub const PROFILES_DIR: &str = "profiles";
 
 /// Page names in bundle order: the only names auto-switching matches.
-pub const PAGE_ORDER: [&str; 9] = [
+pub const PAGE_ORDER: [&str; 10] = [
     "Flight",
     "Ship",
     "Ship Weapons",
     "Ship IFCS",
+    "Ship Power",
     "On Foot",
     "Social",
     "Mining",

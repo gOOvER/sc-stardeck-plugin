@@ -7,7 +7,7 @@ name = "Flight"
 label = "PILOT"
 key = [
   { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
@@ -49,12 +49,13 @@ name = "Ship"
 label = "SHIP"
 key = [
   { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
   { at = "1,0", kind = "page", target = "Ship Weapons" },
   { at = "2,0", kind = "page", target = "Ship IFCS" },
+  { at = "3,0", kind = "page", target = "Ship Power" },
   { at = "7,0", action = "operator-mode" },
 
   { at = "1,1", kind = "state-toggle", field = "pwr_all", settings = { toggle_style = "switch" } },
@@ -85,12 +86,13 @@ name = "Ship Weapons"
 label = "WEP"
 key = [
   { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
   { at = "1,0", kind = "page", target = "Ship Weapons" },
   { at = "2,0", kind = "page", target = "Ship IFCS" },
+  { at = "3,0", kind = "page", target = "Ship Power" },
 
   { at = "1,1", kind = "annunciator", field = "ann_hit" },
   { at = "2,1", kind = "annunciator", field = "ann_prox" },
@@ -120,12 +122,13 @@ name = "Ship IFCS"
 label = "IFCS"
 key = [
   { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
   { at = "1,0", kind = "page", target = "Ship Weapons" },
   { at = "2,0", kind = "page", target = "Ship IFCS" },
+  { at = "3,0", kind = "page", target = "Ship Power" },
   { at = "7,0", kind = "trigger", game_action = "v_ifcs_speed_limiter_up", settings = { press_hold = "held" } },
 
   { at = "1,1", kind = "gauge", field = "g_current", settings = { label_text = "G METER", press_kind = "game", press_action = "v_ifcs_reset_gmeter_max" } },
@@ -152,11 +155,52 @@ key = [
 ]
 
 [[page]]
+name = "Ship Power"
+label = "PWR"
+key = [
+  { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
+  { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
+  { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
+
+  { at = "1,0", kind = "page", target = "Ship Weapons" },
+  { at = "2,0", kind = "page", target = "Ship IFCS" },
+  { at = "3,0", kind = "page", target = "Ship Power" },
+  { at = "5,0", kind = "state-toggle", field = "pwr_all", settings = { toggle_style = "switch" } },
+  { at = "6,0", kind = "trigger", game_action = "v_flightready" },
+  { at = "7,0", kind = "trigger", game_action = "v_power_set_off" },
+
+  { at = "1,1", kind = "state-toggle", field = "pwr_shields", settings = { toggle_style = "switch" } },
+  { at = "2,1", kind = "state-toggle", field = "pwr_engines", settings = { toggle_style = "switch" } },
+  { at = "3,1", kind = "state-toggle", field = "pwr_weapons", settings = { toggle_style = "switch" } },
+  { at = "4,1", kind = "gauge", field = "pwr_plants" },
+  { at = "5,1", kind = "gauge", field = "pwr_coolers" },
+  { at = "6,1", kind = "gauge", field = "pwr_life_support" },
+  { at = "7,1", kind = "gauge", field = "pwr_sensors" },
+
+  { at = "1,2", kind = "gauge", field = "pwr_weapons", settings = { label_text = "WPN +", accent_color = "#ef4444", press_kind = "keys", press_keys = "F5" } },
+  { at = "2,2", kind = "gauge", field = "pwr_engines", settings = { label_text = "ENG +", accent_color = "#f59e0b", press_kind = "keys", press_keys = "F6" } },
+  { at = "3,2", kind = "gauge", field = "pwr_shields", settings = { label_text = "SHLD +", accent_color = "#3b82f6", press_kind = "keys", press_keys = "F7" } },
+  { at = "4,2", kind = "gauge", field = "pwr_all", settings = { label_text = "PWR RST", accent_color = "#10b981", press_kind = "keys", press_keys = "F8" } },
+  { at = "5,2", kind = "gauge", field = "pwr_weapons", settings = { label_text = "WPN -", accent_color = "#991b1b", press_kind = "keys", press_keys = "Alt+F5" } },
+  { at = "6,2", kind = "gauge", field = "pwr_engines", settings = { label_text = "ENG -", accent_color = "#92400e", press_kind = "keys", press_keys = "Alt+F6" } },
+  { at = "7,2", kind = "gauge", field = "pwr_shields", settings = { label_text = "SHLD -", accent_color = "#1e40af", press_kind = "keys", press_keys = "Alt+F7" } },
+
+  { at = "1,3", kind = "annunciator", field = "ann_pwr" },
+  { at = "2,3", kind = "annunciator", field = "ann_cool" },
+  { at = "3,3", kind = "annunciator", field = "ann_shld" },
+  { at = "4,3", kind = "annunciator", field = "ann_wpn" },
+  { at = "5,3", kind = "annunciator", field = "ann_thr" },
+  { at = "6,3", kind = "gauge", field = "pwr_gravity_gen" },
+  { at = "7,3", kind = "status" },
+]
+
+[[page]]
 name = "On Foot"
 label = "SELF"
 key = [
   { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
@@ -196,7 +240,7 @@ name = "Social"
 label = "SOCIAL"
 key = [
   { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
@@ -231,7 +275,7 @@ name = "Mining"
 label = "MINE"
 key = [
   { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
@@ -265,7 +309,7 @@ name = "Salvage"
 label = "SALV"
 key = [
   { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
@@ -304,7 +348,7 @@ name = "Scanning"
 label = "SCAN"
 key = [
   { at = "0,0", kind = "page", target = "Flight", label = "PILOT", also = ["Mining", "Salvage", "Scanning"], settings = { nav_arrow = true } },
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
@@ -347,7 +391,7 @@ label = "SIGNAL"
 parent = "Social"
 icon = "2-player/emote_wave__icon_common_hand.svg"
 key = [
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
@@ -373,7 +417,7 @@ label = "HAPPY"
 parent = "Social"
 icon = "2-player/emote_cheer__icon_common_favourite.svg"
 key = [
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
@@ -397,7 +441,7 @@ label = "HOSTILE"
 parent = "Social"
 icon = "2-player/emote_angry__icon_common_unarmed_combat.svg"
 key = [
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
@@ -417,7 +461,7 @@ label = "MOOD"
 parent = "Social"
 icon = "2-player/emote_bored__icon_common_user.svg"
 key = [
-  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS"], settings = { nav_arrow = true } },
+  { at = "0,1", kind = "page", target = "Ship", also = ["Ship Weapons", "Ship IFCS", "Ship Power"], settings = { nav_arrow = true } },
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 

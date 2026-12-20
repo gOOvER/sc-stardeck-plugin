@@ -76,6 +76,7 @@ fn every_deck_has_the_pages_the_brief_gives_it() {
                 "Ship",
                 "Ship Weapons",
                 "Ship IFCS",
+                "Ship Power",
                 "On Foot",
                 "Social",
                 "Mining",
@@ -280,10 +281,18 @@ fn no_field_appears_twice_on_one_page() {
     for deck in &decks() {
         for page in &deck.pages {
             let mut seen = BTreeSet::new();
-            for field in page.key.iter().filter_map(|key| key.field.as_deref()) {
+            for key in &page.key {
+                let Some(field) = key.field.as_deref() else {
+                    continue;
+                };
+                let shortcut = key
+                    .settings
+                    .get("press_keys")
+                    .and_then(toml::Value::as_str)
+                    .unwrap_or("");
                 assert!(
-                    seen.insert(field),
-                    "{} / {}: `{field}` twice",
+                    seen.insert((field, shortcut)),
+                    "{} / {}: `{field}` (shortcut `{shortcut}`) twice",
                     deck.name,
                     page.name
                 );

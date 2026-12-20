@@ -75,7 +75,7 @@ let actionDrift = null;
 let registrationInfo = null;
 
 // The page names the generated profiles use, in their order. Kept valid JSON: a test parses it.
-const PAGE_NAMES = ["Flight", "Ship", "Ship Weapons", "Ship IFCS", "On Foot", "Social", "Mining", "Salvage", "Scanning"];
+const PAGE_NAMES = ["Flight", "Ship", "Ship Weapons", "Ship IFCS", "Ship Power", "On Foot", "Social", "Mining", "Salvage", "Scanning"];
 
 // The Decks list's name for each device type the app reports. Kept valid JSON: a test parses it.
 const DECK_KINDS = {

@@ -18,7 +18,7 @@ if (!dir) {
 }
 
 const TRIGGER = 'com.cloudimperiumgames.stardeck.trigger';
-const PAGES = ['Flight', 'Ship', 'Ship Weapons', 'Ship IFCS', 'On Foot', 'Social', 'Mining', 'Salvage', 'Scanning'];
+const PAGES = ['Flight', 'Ship', 'Ship Weapons', 'Ship IFCS', 'Ship Power', 'On Foot', 'Social', 'Mining', 'Salvage', 'Scanning'];
 
 // [id, setting, "Same as" label or '', default], as pi.html declares each page row.
 const PAGE_ROWS = [

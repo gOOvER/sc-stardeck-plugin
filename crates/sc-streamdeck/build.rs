@@ -166,11 +166,12 @@ fn generate_actions(actions: &Actions) -> Result<String, String> {
 }
 
 // Page names in bundle order; must equal xtask's page order, which a seam test holds.
-const PAGE_ORDER: [&str; 9] = [
+const PAGE_ORDER: [&str; 10] = [
     "Flight",
     "Ship",
     "Ship Weapons",
     "Ship IFCS",
+    "Ship Power",
     "On Foot",
     "Social",
     "Mining",
