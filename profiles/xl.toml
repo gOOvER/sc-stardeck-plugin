@@ -55,6 +55,9 @@ key = [
 
   { at = "1,0", kind = "page", target = "Ship Weapons" },
   { at = "2,0", kind = "page", target = "Ship IFCS" },
+  { at = "4,0", kind = "page", target = "Mining" },
+  { at = "5,0", kind = "page", target = "Salvage" },
+  { at = "6,0", kind = "page", target = "Scanning" },
   { at = "7,0", action = "operator-mode" },
 
   { at = "1,1", kind = "state-toggle", field = "pwr_all", settings = { toggle_style = "switch" } },
@@ -235,6 +238,12 @@ key = [
   { at = "0,2", kind = "page", target = "On Foot", settings = { nav_arrow = true } },
   { at = "0,3", kind = "page", target = "Social", settings = { nav_arrow = true } },
 
+  { at = "1,0", kind = "page", target = "Mining" },
+  { at = "2,0", kind = "page", target = "Salvage" },
+  { at = "3,0", kind = "page", target = "Scanning" },
+  { at = "4,0", kind = "trigger", game_action = "v_toggle_mining_laser_type" },
+  { at = "5,0", kind = "state-toggle", field = "vtol", settings = { toggle_style = "switch" } },
+  { at = "6,0", kind = "gauge", field = "shields", settings = { visual = "progress", progress_style = "segments", progress_layout = "fill", progress_dir = "btt", bar_corners = "square", bar_motion = "droop", droop_color = "#5555ff", square_size = "xs" } },
   { at = "7,0", action = "master-mode", settings = { mm_press = "nav_scm" } },
 
   { at = "1,1", kind = "annunciator", field = "ann_hit" },
@@ -285,6 +294,8 @@ key = [
   { at = "6,1", kind = "annunciator", field = "ann_radr" },
   { at = "7,1", action = "operator-mode" },
 
+  { at = "1,2", kind = "trigger", game_action = "v_salvage_focus_all_heads" },
+  { at = "2,2", kind = "trigger", game_action = "v_salvage_reset_gimbal" },
   { at = "3,2", kind = "trigger", game_action = "v_salvage_decrease_beam_spacing" },
   { at = "4,2", kind = "trigger", game_action = "v_salvage_increase_beam_spacing" },
   { at = "5,2", kind = "trigger", game_action = "v_salvage_toggle_beam_spacing_axis" },
