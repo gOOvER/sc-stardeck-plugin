@@ -70,12 +70,14 @@ key = [
   { at = "3,2", kind = "state-toggle", field = "lights", settings = { toggle_style = "switch" } },
   { at = "4,2", kind = "state-toggle", field = "light_amp", settings = { toggle_style = "switch" } },
   { at = "5,2", kind = "trigger", game_action = "v_toggle_all_portlocks" },
+  { at = "6,2", kind = "state-toggle", field = "transformation", settings = { toggle_style = "switch" } },
   { at = "7,2", kind = "trigger", game_action = "v_self_destruct" },
 
   { at = "1,3", kind = "trigger", game_action = "v_flightready" },
   { at = "2,3", kind = "trigger", game_action = "v_enter_remote_turret_1" },
   { at = "3,3", kind = "trigger", game_action = "v_enter_remote_turret_2" },
   { at = "4,3", kind = "trigger", game_action = "v_enter_remote_turret_3" },
+  { at = "5,3", kind = "trigger", game_action = "v_toggle_docking_request" },
   { at = "6,3", kind = "trigger", game_action = "v_emergency_exit" },
   { at = "7,3", kind = "status" },
 ]
@@ -133,6 +135,7 @@ key = [
   { at = "3,1", kind = "gauge", field = "ifcs_prox_assist_landing" },
   { at = "4,1", kind = "gauge", field = "ifcs_g_safe_boost_off" },
   { at = "5,1", kind = "gauge", field = "ifcs_spacebrake_boost" },
+  { at = "6,1", kind = "trigger", game_action = "v_flight_advanced_hud_toggle" },
   { at = "7,1", kind = "trigger", game_action = "v_ifcs_speed_limiter_down", settings = { press_hold = "held" } },
 
   { at = "1,2", kind = "state-toggle", field = "ifcs_g_safe", settings = { toggle_style = "switch" } },
@@ -147,6 +150,7 @@ key = [
   { at = "2,3", kind = "state-toggle", field = "ifcs_command_behaviour", settings = { toggle_style = "switch" } },
   { at = "3,3", kind = "state-toggle", field = "ifcs_stability", settings = { toggle_style = "switch" } },
   { at = "4,3", kind = "state-toggle", field = "ifcs_wind_comp", settings = { toggle_style = "switch" } },
+  { at = "5,3", kind = "trigger", game_action = "v_ifcs_throttle_swap_mode" },
   { at = "6,3", kind = "trigger", game_action = "v_emergency_exit" },
   { at = "7,3", kind = "status" },
 ]
@@ -296,6 +300,7 @@ key = [
   { at = "3,3", kind = "trigger", game_action = "v_invoke_ping" },
   { at = "4,3", kind = "trigger", game_action = "v_atc_request" },
   { at = "5,3", kind = "trigger", game_action = "v_scanning_trigger_scan", settings = { press_hold = "held" } },
+  { at = "6,3", kind = "trigger", game_action = "v_salvage_cycle_modifiers_focused" },
   { at = "7,3", kind = "status" },
 ]
 
