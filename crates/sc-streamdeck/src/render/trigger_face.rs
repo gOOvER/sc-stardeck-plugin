@@ -7,7 +7,7 @@ use tiny_skia::{Pixmap, PixmapPaint, Transform};
 use super::fit;
 use super::gauge::{keys as gauge_keys, TextSize};
 use super::label;
-use super::stale::Veil;
+use super::stale::{Veil, BAND_TOP};
 use super::svg::{Anchor, Svg, SIZE};
 use super::toggle::{keys as toggle_keys, Border};
 use super::{art, Document, Layer, RenderError, KEY_SIZE};
@@ -207,14 +207,27 @@ impl TriggerFace<'_> {
             _ if !with_icon => Some(centred(self.label, s.label_size)),
             _ => None,
         };
+        let bottom = if self.veil.is_some() {
+            BAND_TOP - 2.0
+        } else {
+            SIZE - GLYPH_BOTTOM
+        };
         let placement = match s.icon {
-            IconStyle::Glyph => Some((18.0, 18.0, 108.0)),
+            IconStyle::Glyph => {
+                if self.veil.is_some() {
+                    let top = 14.0;
+                    let size = (bottom - top).min(108.0);
+                    Some(((SIZE - size) / 2.0, top, size))
+                } else {
+                    Some((18.0, 18.0, 108.0))
+                }
+            }
             IconStyle::GlyphLabel => {
                 let top = spot
                     .as_ref()
                     .map_or(GLYPH_TOP, |spot| spot.baseline + GLYPH_GAP);
-                let size = (SIZE - GLYPH_BOTTOM - top).min(GLYPH);
-                let top = top + (SIZE - GLYPH_BOTTOM - top - size) / 2.0;
+                let size = (bottom - top).max(0.0).min(GLYPH);
+                let top = top + (bottom - top - size) / 2.0;
                 Some(((SIZE - size) / 2.0, top, size))
             }
             _ => None,
@@ -554,6 +567,32 @@ mod tests {
                 (x + side / 2.0 - SIZE / 2.0).abs() < 0.01,
                 "the glyph stays centred"
             );
+        }
+    }
+
+    #[test]
+    fn the_veiled_glyph_stays_above_the_stale_band() {
+        for icon_style in ["glyph", "glyph_label"] {
+            for veil in [Veil::Offline, Veil::Stale] {
+                let trigger = TriggerFace {
+                    label: "PING",
+                    style: style_of(&json!({ "icon_style": icon_style })),
+                    face: &Face::plain(),
+                    press: None,
+                    veil: Some(veil),
+                };
+                let (_, placement) = trigger.document(true);
+                let (x, y, side) = placement.expect("a glyph");
+                assert!(
+                    y + side <= BAND_TOP,
+                    "{icon_style} ({veil:?}): glyph bottom {} overlaps band at {BAND_TOP}",
+                    y + side
+                );
+                assert!(
+                    (x + side / 2.0 - SIZE / 2.0).abs() < 0.01,
+                    "the veiled glyph stays centred"
+                );
+            }
         }
     }
 }
